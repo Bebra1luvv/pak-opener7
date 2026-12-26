@@ -20,6 +20,22 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
+      - name: Apply custom Android launcher icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          RES=android/app/src/main/res
+          mkdir -p "$RES/mipmap-mdpi" "$RES/mipmap-hdpi" "$RES/mipmap-xhdpi" "$RES/mipmap-xxhdpi" "$RES/mipmap-xxxhdpi"
+          convert www/icon.svg -resize 48x48 "$RES/mipmap-mdpi/ic_launcher.png"
+          convert www/icon.svg -resize 72x72 "$RES/mipmap-hdpi/ic_launcher.png"
+          convert www/icon.svg -resize 96x96 "$RES/mipmap-xhdpi/ic_launcher.png"
+          convert www/icon.svg -resize 144x144 "$RES/mipmap-xxhdpi/ic_launcher.png"
+          convert www/icon.svg -resize 192x192 "$RES/mipmap-xxxhdpi/ic_launcher.png"
+          cp "$RES/mipmap-mdpi/ic_launcher.png" "$RES/mipmap-mdpi/ic_launcher_round.png"
+          cp "$RES/mipmap-hdpi/ic_launcher.png" "$RES/mipmap-hdpi/ic_launcher_round.png"
+          cp "$RES/mipmap-xhdpi/ic_launcher.png" "$RES/mipmap-xhdpi/ic_launcher_round.png"
+          cp "$RES/mipmap-xxhdpi/ic_launcher.png" "$RES/mipmap-xxhdpi/ic_launcher_round.png"
+          cp "$RES/mipmap-xxxhdpi/ic_launcher.png" "$RES/mipmap-xxxhdpi/ic_launcher_round.png"
       - name: Build debug APK
         run: |
           cd android
